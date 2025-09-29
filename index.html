@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EcoSwap - Platform inovatif untuk jual, tukar, dan sewa barang bekas berkualitas. Mari bersama-sama membangun ekonomi sirkular yang berkelanjutan.">
+    <title>EcoSwap - Platform Ekonomi Sirkular untuk Barang Preloved</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel warna */
+        :root {
+            --pink: #e83e8c;
+            --pink-light: #f8d7da;
+            --blue: #1e88e5;
+            --blue-light: #e3f2fd;
+            --dark-green: #2e7d32;
+            --dark-green-light: #e8f5e9;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--dark-green);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--blue);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--pink);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--dark-green);
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--dark-green);
+        }
+
+        .logo-icon {
+            color: var(--pink);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            font-weight: 500;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 136, 229, 0.8), rgba(46, 125, 50, 0.8)), 
+                        url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            padding: 6rem 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--pink);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #d81b60;
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background-color: var(--blue);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1565c0;
+            color: var(--white);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--blue);
+            font-weight: 500;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            background-color: var(--blue-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card:nth-child(1) .service-icon {
+            color: var(--pink);
+        }
+
+        .service-card:nth-child(2) .service-icon {
+            color: var(--blue);
+        }
+
+        .service-card:nth-child(3) .service-icon {
+            color: var(--dark-green);
+        }
+
+        /* Team Section */
+        .team {
+            background-color: var(--light-gray);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .team-member {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-photo-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--blue-light);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .team-member:hover .member-photo-container {
+            transform: scale(1.1);
+            border-color: var(--pink);
+        }
+
+        .member-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .team-member:hover .member-photo {
+            transform: scale(1.2);
+        }
+
+        .member-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(232, 62, 140, 0.7), rgba(30, 136, 229, 0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 50%;
+        }
+
+        .team-member:hover .member-overlay {
+            opacity: 1;
+        }
+
+        .member-social {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .member-social a {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .member-social a:hover {
+            background-color: var(--white);
+            color: var(--pink);
+            transform: scale(1.1);
+        }
+
+        .member-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .team-member:hover .member-name {
+            color: var(--pink);
+        }
+
+        .member-role {
+            color: var(--pink);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .member-title {
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .member-bio {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .team-member:hover .member-bio {
+            max-height: 100px;
+            opacity: 1;
+            margin-top: 0.5rem;
+        }
+
+        /* Partners Section */
+        .partners {
+            text-align: center;
+        }
+
+        .partners-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .partner-logo {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            width: 150px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-gray);
+            font-weight: bold;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+
+        .testimonial-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto 0;
+            overflow: hidden;
+        }
+
+        .testimonial-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--blue);
+        }
+
+        .testimonial-role {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-btn {
+            background-color: var(--blue);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(rgba(232, 62, 140, 0.8), rgba(30, 136, 229, 0.8)), 
+                        url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80') center/cover no-repeat;
+            text-align: center;
+            padding: 5rem 0;
+            color: var(--white);
+        }
+
+        .cta h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            transition: background-color 0.3s;
+        }
+
+        .social-link:hover {
+            background-color: var(--pink);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .member-photo-container {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dengan Navigasi -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-icon">♻️</span>
+                <span>EcoSwap</span>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#team">Tim</a></li>
+                    <li><a href="#partners">Klien</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#cta" class="btn btn-primary">Bergabung</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner/Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Transformasi Barang Preloved Menjadi Nilai Baru</h1>
+            <p>Platform inovatif untuk jual, tukar, dan sewa barang bekas berkualitas. Mari bersama-sama membangun ekonomi sirkular yang berkelanjutan.</p>
+            <div class="cta-buttons">
+                <a href="#cta" class="btn btn-primary">Mulai Bertukar</a>
+                <a href="#about" class="btn btn-secondary">Pelajari Lebih Lanjut</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Mengapa EcoSwap?</h2>
+                    <p>EcoSwap hadir sebagai solusi inovatif untuk menjawab tantangan ekonomi sirkular di Indonesia. Kami menggabungkan tiga fungsi utama: menjual, menukar, dan menyewakan barang bekas yang masih layak pakai.</p>
+                    <p>Dengan sistem penjemputan barang dan penghargaan berupa poin "Eco-Score", kami mendorong pengguna untuk terlibat aktif dalam ekonomi sirkular sekaligus membangun kepercayaan melalui transparansi dan kemudahan layanan.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-value">12.5%</div>
+                            <div class="stat-label">Pertumbuhan Tahunan Pasar Preloved</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">761B</div>
+                            <div class="stat-label">Nilai Pasar Global 2029 (USD)</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Transaksi Terjamin</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <!-- GAMBAR 1: Gambar tentang EcoSwap -->
+                    <img src="banner.png" alt="banner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Layanan Kami</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔄</div>
+                    <h3>Tukar Barang</h3>
+                    <p>Tukar barang yang sudah tidak terpakai dengan produk lain yang Anda butuhkan tanpa menggunakan uang tunai.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛒</div>
+                    <h3>Jual & Beli</h3>
+                    <p>Platform aman untuk menjual dan membeli barang preloved berkualitas dengan sistem garansi dan verifikasi.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Sewa Barang</h3>
+                    <p>Sewa barang yang hanya dibutuhkan untuk jangka waktu tertentu, mengurangi konsumsi berlebihan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <h2>Tim Kami</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo-container">
+                        <!-- GAMBAR 2: Foto Rio Nur Affandi -->
+                        <img src="rio.jpg" alt="Rio Nur Affandi" class="member-photo">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-name">Rio Nur Affandi</div>
+                    <div class="member-role">DIREKTUR UTAMA</div>
+                    <div class="member-title">CEO</div>
+                    <div class="member-bio">Memimpin strategi perusahaan dengan pengalaman 10+ tahun di industri teknologi dan keberlanjutan.</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo-container">
+                        <!-- GAMBAR 3: Foto Herlina Nurhaliza -->
+                        <img src="herlina.jpg" alt="Herlina Nurhaliza" class="member-photo">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-name">Herlina Nurhaliza</div>
+                    <div class="member-role">DIREKTUR OPERASIONAL</div>
+                    <div class="member-title">COO</div>
+                    <div class="member-bio">Mengoptimalkan operasional perusahaan dengan fokus pada efisiensi dan pengalaman pengguna.</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo-container">
+                        <!-- GAMBAR 4: Foto Lathifah Shoufa -->
+                        <img src="ipeh.jpg" alt="Lathifah Shoufa" class="member-photo">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-name">Lathifah Shoufa</div>
+                    <div class="member-role">DIREKTUR PRODUK</div>
+                    <div class="member-title">CPO</div>
+                    <div class="member-bio">Mengembangkan produk inovatif yang memenuhi kebutuhan pasar dengan pendekatan user-centric.</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo-container">
+                        <!-- GAMBAR 5: Foto Nur Aini -->
+                        <img src="aini.jpg" alt="Nur Aini" class="member-photo">
+                        <div class="member-overlay">
+                            <div class="member-social">
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="member-name">Nur Aini</div>
+                    <div class="member-role">DIREKTUR PEMASARAN</div>
+                    <div class="member-title">CMO</div>
+                    <div class="member-bio">Membangun brand awareness dan strategi pemasaran untuk memperluas jangkauan EcoSwap.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners/Klien Section -->
+    <section id="partners" class="partners">
+        <div class="container">
+            <h2>Bekerja Sama dengan Brand Terpercaya</h2>
+            <p>Kami bangga bermitra dengan berbagai perusahaan yang mendukung visi keberlanjutan kami.</p>
+            
+            <div class="partners-logos">
+                <div class="partner-logo">
+                    <!-- GAMBAR 6: Logo Partner 1 --> Komunitas Baru
+                </div>
+                <div class="partner-logo">
+                    <!-- GAMBAR 7: Logo Partner 2 --> Solusi Limbah
+                </div>
+                <div class="partner-logo">
+                    <!-- GAMBAR 8: Logo Partner 3 --> Tukar Guna
+                </div>
+                <div class="partner-logo">
+                    <!-- GAMBAR 9: Logo Partner 4 --> Inovasi Baru
+                </div>
+                <div class="partner-logo">
+                    <!-- GAMBAR 10: Logo Partner 5 --> Anti Limbah
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2>Apa Kata Pengguna EcoSwap</h2>
+            <p>Dengarkan pengalaman langsung dari komunitas EcoSwap.</p>
+            
+            <div class="testimonial-carousel">
+                <div class="testimonial-slides">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-text">
+                            "Sejak menggunakan EcoSwap, saya bisa mendapatkan barang berkualitas dengan harga terjangkau sekaligus mengurangi limbah fashion. Sistem Eco-Score sangat memotivasi!"
+                        </div>
+                        <div class="testimonial-author">Sarah, 28</div>
+                        <div class="testimonial-role">Pengguna Aktif sejak 2023</div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-text">
+                            "Platform yang sangat mudah digunakan. Layanan penjemputan barang sangat membantu saya yang sibuk bekerja. Sekarang rumah lebih rapi dan saya dapat tambahan penghasilan!"
+                        </div>
+                        <div class="testimonial-author">Rizki, 32</div>
+                        <div class="testimonial-role">Penjual Rutin</div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-text">
+                            "Sebagai mahasiswa, EcoSwap membantu saya mendapatkan buku dan elektronik dengan harga murah. Fitur tukar menukar sangat menguntungkan untuk kondisi keuangan terbatas."
+                        </div>
+                        <div class="testimonial-author">Dewi, 21</div>
+                        <div class="testimonial-role">Mahasiswa</div>
+                    </div>
+                </div>
+                
+                <div class="carousel-nav">
+                    <button class="carousel-btn prev" aria-label="Testimonial sebelumnya">❮</button>
+                    <button class="carousel-btn next" aria-label="Testimonial selanjutnya">❯</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta">
+        <div class="container">
+            <h2>Siap Bergabung dengan Gerakan Ekonomi Sirkular?</h2>
+            <p>Mulai kurangi limbah, hemat uang, dan dapatkan penghasilan tambahan dengan EcoSwap.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Daftar Sekarang</a>
+                <a href="#" class="btn btn-secondary">Unduh Aplikasi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EcoSwap</h3>
+                    <p>Platform ekonomi sirkular terdepan di Indonesia yang menghubungkan pemilik barang preloved dengan pembeli yang membutuhkan.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Jual Barang</a></li>
+                        <li><a href="#">Tukar Barang</a></li>
+                        <li><a href="#">Sewa Barang</a></li>
+                        <li><a href="#">Layanan Penjemputan</a></li>
+                        <li><a href="#">Eco-Score</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Perusahaan</h3>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Hubungi Kami</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> Email: info@ecoswap.id</li>
+                        <li><i class="fas fa-phone"></i> Telepon: (021) 1234-5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Alamat: Jl. Kenangan No. 2125, Jakarta</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 EcoSwap. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Testimonial Carousel
+        const carousel = document.querySelector('.testimonial-slides');
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const prevBtn = document.querySelector('.carousel-btn.prev');
+        const nextBtn = document.querySelector('.carousel-btn.next');
+        let currentSlide = 0;
+
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        prevBtn.addEventListener('click', function() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', function() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarousel();
+        });
+
+        // Auto-advance carousel
+        setInterval(function() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarousel();
+        }, 5000);
+    </script>
+</body>
+</html>
